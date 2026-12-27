@@ -22,7 +22,9 @@ fn pdf_options() -> typst_pdf::PdfOptions {
 pub fn compile() -> anyhow::Result<()> {
     let environment = world::World::new();
     let Warned { output, warnings } = typst::compile::<typst_layout::PagedDocument>(&environment);
-    dbg!(warnings);
+    if !warnings.is_empty() {
+        dbg!(warnings);
+    }
 
     match output {
         Ok(document) => {
@@ -30,6 +32,7 @@ pub fn compile() -> anyhow::Result<()> {
             let bytes = typst_pdf::pdf(&document, &options)
                 .map_err(|errors| anyhow::anyhow!("failed to generate PDF: {errors:#?}"))?;
             std::fs::write("output.pdf", bytes).with_context(|| format!("failed to write PDF"))?;
+            println!("wrote output.pdf");
         }
         Err(errors) => {
             dbg!(errors);

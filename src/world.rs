@@ -13,6 +13,7 @@ use typst_kit::{files::FileStore, fonts::FontStore};
 
 use crate::source;
 
+#[allow(dead_code)]
 fn exe_dir() -> anyhow::Result<PathBuf> {
     let exe_path: PathBuf = std::env::current_exe()?;
     let parent: PathBuf = exe_path
@@ -38,8 +39,8 @@ impl World {
         // ));
         fonts.extend(typst_kit::fonts::embedded());
         // fonts.extend(typst_kit::fonts::system());
-        dbg!(fonts.book());
-        dbg!(fonts.font(0));
+        // dbg!(fonts.book());
+        // dbg!(fonts.font(0));
         let files = FileStore::new(FileLoader::new());
         Self {
             library: LazyHash::new(library),
